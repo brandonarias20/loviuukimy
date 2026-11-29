@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18 Rosas para ti 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #ffe4ef, #fff5f8, #ffd4e5);
+    font-family: 'Georgia', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    color: #a83d67;
+}
+
+/* FONDO */
+
+.background-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    color: #f49cbd;
+    opacity: .45;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(105vh) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: .6; }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* TITULO */
+
+h1 {
+    margin-top: 35px;
+    font-size: clamp(25px, 6vw, 38px);
+    text-align: center;
+    color: #d94e86;
+    text-shadow: 2px 2px 8px #ffffff;
+    z-index: 2;
+}
+
+.subtitle {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #b65c80;
+    z-index: 2;
+}
+
+/* RAMO */
+
+.bouquet {
+    width: min(95vw, 410px);
+    height: 350px;
+    position: relative;
+    margin-top: 20px;
+    z-index: 2;
+}
+
+.rose {
+    position: absolute;
+    width: 65px;
+    height: 145px;
+    left: var(--x);
+    top: var(--y);
+    transform: translateX(-50%);
+    animation: sway 3s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+    transform-origin: bottom center;
+}
+
+@keyframes sway {
+    from { rotate: -4deg; }
+    to { rotate: 4deg; }
+}
+
+.stem {
+    position: absolute;
+    width: 4px;
+    height: 105px;
+    background: linear-gradient(to right, #277b45, #6eae67);
+    left: 31px;
+    top: 35px;
+    border-radius: 5px;
+}
+
+.leaf {
+    position: absolute;
+    width: 25px;
+    height: 13px;
+    background: #4e9c59;
+    border-radius: 100% 0 100% 0;
+    top: 88px;
+    left: 8px;
+    transform: rotate(-30deg);
+}
+
+.leaf.right {
+    left: 33px;
+    transform: rotate(130deg);
+}
+
+.flower {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    top: 0;
+    left: 5px;
+    filter: drop-shadow(0 3px 3px #bd668b66);
+    animation: bloom 2s ease-out backwards;
+    animation-delay: var(--delay);
+}
+
+.petal {
+    position: absolute;
+    width: 24px;
+    height: 29px;
+    background: linear-gradient(135deg, #ffb5d0, #ed5590);
+    border-radius: 50% 50% 45% 45%;
+    left: 15px;
+    top: 0;
+    transform-origin: 50% 100%;
+}
+
+.petal:nth-child(2) { transform: rotate(60deg); }
+.petal:nth-child(3) { transform: rotate(120deg); }
+.petal:nth-child(4) { transform: rotate(180deg); }
+.petal:nth-child(5) { transform: rotate(240deg); }
+.petal:nth-child(6) { transform: rotate(300deg); }
+
+.center {
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe4a4, #e9a04b);
+    top: 17px;
+    left: 17px;
+    z-index: 2;
+    border: 2px solid #f7c1a0;
+}
+
+@keyframes bloom {
+    from {
+        transform: scale(0) rotate(-90deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+/* PAPEL DEL RAMO */
+
+.wrapper {
+    position: absolute;
+    width: 220px;
+    height: 150px;
+    background: linear-gradient(140deg, #fff4fa, #f9c5dc);
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 50% 75%, 15% 100%);
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    border-radius: 10px;
+}
+
+.ribbon {
+    position: absolute;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 24px;
+    background: #df5c91;
+    border-radius: 5px;
+    box-shadow: 0 3px 6px #a83d6744;
+}
+
+/* CARTA */
+
+.card-section {
+    width: min(90%, 370px);
+    margin: 0 auto 45px;
+    text-align: center;
+    z-index: 3;
+}
+
+.card {
+    background: #fffafd;
+    border: 3px solid #f5a8c8;
+    border-radius: 20px;
+    padding: 22px 17px;
+    box-shadow: 0 10px 30px #d76b9b35;
+    position: relative;
+}
+
+.kitty {
+    width: 85px;
+    height: 70px;
+    margin: 0 auto 10px;
+    position: relative;
+}
+
+/* CARITA DE GATITA */
+
+.cat-face {
+    position: absolute;
+    width: 65px;
+    height: 48px;
+    background: white;
+    border: 2px solid #e9a3bf;
+    border-radius: 45% 45% 48% 48%;
+    bottom: 0;
+    left: 10px;
+}
+
+.ear {
+    position: absolute;
+    width: 22px;
+    height: 25px;
+    background: white;
+    border: 2px solid #e9a3bf;
+    top: 0;
+    z-index: -1;
+}
+
+.ear.left {
+    left: 9px;
+    transform: rotate(-28deg);
+}
+
+.ear.right {
+    right: 9px;
+    transform: rotate(28deg);
+}
+
+.eye {
+    position: absolute;
+    width: 5px;
+    height: 7px;
+    background: #38303a;
+    border-radius: 50%;
+    top: 20px;
+}
+
+.eye.left { left: 17px; }
+.eye.right { right: 17px; }
+
+.nose {
+    position: absolute;
+    width: 7px;
+    height: 5px;
+    background: #f0b44d;
+    border-radius: 50%;
+    top: 28px;
+    left: 27px;
+}
+
+.whisker {
+    position: absolute;
+    width: 13px;
+    height: 1px;
+    background: #555;
+    top: 30px;
+}
+
+.whisker.l1 { left: 0; transform: rotate(10deg); }
+.whisker.l2 { left: 0; top: 36px; }
+.whisker.r1 { right: 0; transform: rotate(-10deg); }
+.whisker.r2 { right: 0; top: 36px; }
+
+.bow {
+    position: absolute;
+    width: 28px;
+    height: 17px;
+    background: #f35d9a;
+    border-radius: 50%;
+    top: 1px;
+    right: 1px;
+    transform: rotate(-15deg);
+}
+
+.bow::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #c93476;
+    border-radius: 50%;
+    top: 4px;
+    left: 10px;
+}
+
+.card h2 {
+    color: #d64e88;
+    font-size: 23px;
+    margin: 5px 0;
+}
+
+.card p {
+    color: #b45a7c;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* BOTON */
+
+button {
+    border: none;
+    background: linear-gradient(135deg, #fa8eb8, #dc4e89);
+    color: white;
+    padding: 13px 38px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #d94e8660;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px #d94e8680;
+}
+
+/* CARTA ABIERTA */
+
+.letter {
+    display: none;
+    margin-top: 20px;
+    padding: 20px 15px;
+    background: #fff0f6;
+    border: 2px dashed #ed91b6;
+    border-radius: 15px;
+    animation: appear .8s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+.letter h3 {
+    color: #d64e88;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #a33c6c;
+    font-style: italic;
+}
+
+.signature {
+    margin-top: 15px;
+    color: #e45d94;
+    font-size: 22px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+footer {
+    font-size: 12px;
+    color: #c56d91;
+    padding-bottom: 20px;
+    z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-hearts" id="hearts"></div>
+
+<h1>Un ramo para alguien especial 💗</h1>
+<p class="subtitle">18 rosas rosadas, especialmente para ti</p>
+
+<div class="bouquet" id="bouquet">
+
+    <div class="wrapper"></div>
+    <div class="ribbon"></div>
+
+</div>
+
+<div class="card-section">
+
+    <div class="card">
+
+        <div class="kitty">
+            <div class="cat-face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="whisker l1"></div>
+                <div class="whisker l2"></div>
+                <div class="whisker r1"></div>
+                <div class="whisker r2"></div>
+            </div>
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="bow"></div>
+        </div>
+
+        <h2>Una cartita para ti 🎀</h2>
+        <p>Hay algo muy bonito que quiero decirte...</p>
+
+        <button id="openBtn" onclick="openLetter()">
+            Abrir 💌
+        </button>
+
+        <div class="letter" id="letter">
+
+            <h3>Para alguien maravillosa 💗</h3>
+
+            <p>
+                A veces no hace falta ir a conocer
+                todo el mundo para ver sus bellezas
+                y maravillas.
+                <br><br>
+                Si con solo verte a ti hay más
+                que mil maravillas. 💗
+            </p>
+
+            <div class="signature">
+                Loviuuuuu 🎀
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>Hecho con mucho cariño 💗</footer>
+
+<script>
+
+// CREAR LAS 18 ROSAS
+
+const bouquet = document.getElementById("bouquet");
+
+// Posiciones de las rosas en el ramo
+const positions = [
+    [50, 5], [35, 20], [65, 20],
+    [20, 40], [42, 35], [58, 35], [80, 40],
+    [10, 65], [30, 58], [50, 55],
+    [70, 58], [90, 65],
+    [22, 88], [40, 80], [60, 80],
+    [78, 88], [35, 105], [65, 105]
+];
+
+positions.forEach((pos, i) => {
+
+    const rose = document.createElement("div");
+    rose.className = "rose";
+
+    rose.style.setProperty("--x", pos[0] + "%");
+    rose.style.setProperty("--y", pos[1] + "px");
+    rose.style.setProperty("--delay", (i * 0.12) + "s");
+
+    rose.innerHTML = `
+        <div class="stem"></div>
+        <div class="leaf"></div>
+        <div class="leaf right"></div>
+
+        <div class="flower">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    `;
+
+    bouquet.appendChild(rose);
+});
+
+// CORAZONES FLOTANTES
+
+const hearts = document.getElementById("hearts");
+
+for (let i = 0; i < 20; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDelay = Math.random() * 8 + "s";
+    heart.style.animationDuration = (6 + Math.random() * 7) + "s";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+
+    hearts.appendChild(heart);
+}
+
+// ABRIR CARTA
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+    const btn = document.getElementById("openBtn");
+
+    letter.classList.toggle("show");
+
+    if (letter.classList.contains("show")) {
+        btn.innerHTML = "Cerrar 💗";
+    } else {
+        btn.innerHTML = "Abrir 💌";
+    }
+}
+
+</script>
+
+</body>
+</html>
